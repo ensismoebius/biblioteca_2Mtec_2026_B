@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuditoriaController;
+use App\Http\Controllers\EmprestimoController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RelatorioController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -26,3 +28,5 @@ Route::get('/relatorios/atrasos/pdf', [RelatorioController::class, 'atrasospdf']
 Route::get('/relatorios/mais-emprestados/pdf', [RelatorioController::class, 'maisEmprestadosPdf'])->name('relatorios.mais-emprestados.pdf');
 
 require __DIR__.'/auth.php';
+
+Route::post('/emprestimos/{id}/renovar', [EmprestimoController::class, 'renovar'])->name('emprestimos.renovar');
