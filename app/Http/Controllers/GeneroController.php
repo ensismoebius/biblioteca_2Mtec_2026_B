@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreGeneroRequest;
+use App\Http\Requests\UpdateGeneroRequest;
 use App\Models\Genero;
-use Illuminate\Http\Request;
 
 /**
  * Controlador responsável pelo gerenciamento de gêneros.
@@ -31,16 +32,6 @@ class GeneroController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        Genero::create([
-            'GNRNOME' => $request->input('GNRNOME'),
-        ]);
-
-        return redirect()
-            ->route('generos.index')
-            ->with('success', 'Gênero cadastrado com sucesso.');
-    }
 
     /**
      * Display the specified resource.
@@ -59,21 +50,7 @@ class GeneroController extends Controller
     }
 
     /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Genero $genero)
-    {
-        $genero->update([
-            'GNRNOME' => $request->input('GNRNOME'),
-        ]);
-
-        return redirect()
-            ->route('generos.index')
-            ->with('success', 'Gênero atualizado com sucesso.');
-    }
-
-    /**
-     * Remove the specified resource from storage.
+     * Remove um gênero do banco de dados.
      */
     public function destroy(Genero $genero)
     {
@@ -82,5 +59,32 @@ class GeneroController extends Controller
         return redirect()
             ->route('generos.index')
             ->with('success', 'Gênero excluído com sucesso.');
+    }
+
+    /**
+     * Armazena um novo gênero no banco de dados.
+     */
+    public function store(StoreGeneroRequest $request)
+    {
+
+        $dados = $request->validated();
+
+        Genero::create($dados);
+
+        return redirect()->route('generos.index')
+            ->with('success', 'Gênero cadastrado com sucesso!');
+    }
+
+    /**
+     * Atualiza um gênero existente no banco de dados.
+     */
+    public function update(UpdateGeneroRequest $request, Genero $genero) // ou $id, conforme criado na issue #31
+    {
+        $dados = $request->validated();
+
+        $genero->update($dados);
+
+        return redirect()->route('generos.index')
+            ->with('success', 'Gênero atualizado com sucesso!');
     }
 }
