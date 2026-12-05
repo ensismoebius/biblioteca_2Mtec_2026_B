@@ -4,6 +4,7 @@
     'name',
     'type' => 'text',
     'ajuda' => null,
+    'value' => null,
 ])
 
 <div class="mb-4">
@@ -14,6 +15,7 @@
     <input
         type="{{ $type }}"
         id="{{ $name }}"
+        value="{{ $value }}"
         name="{{ $name }}"
         {{ $attributes->merge([
             'class' => 'block w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500'
