@@ -1,25 +1,27 @@
 @extends('layouts.app')
 
+@section('header')
+    <h2 class="text-xl font-semibold leading-tight text-gray-800">
+        Cadastrar novo gênero
+    </h2>
+@endsection
+
 @section('content')
-<div class="container">
-    <h2>Cadastrar Novo Gênero</h2>
+    <div class="py-8">
+        <div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
+            <div class="rounded-lg bg-white p-6 shadow-sm">
 
-    <form action="{{ route('generos.store') }}" method="POST">
-        @csrf
+                <h3 class="mb-6 text-lg font-medium text-gray-900">
+                    Informações do gênero
+                </h3>
 
-        <div class="mb-3">
-            <label for="GNRNOME" class="form-label">Nome do Gênero</label>
-            <input type="text" class="form-control @error('GNRNOME') is-invalid @enderror" id="GNRNOME" name="GNRNOME" value="{{ old('GNRNOME') }}">
-            
-            @error('GNRNOME')
-                <div class="invalid-feedback">
-                    {{ $message }}
-                </div>
-            @enderror
+                <form action="{{ route('generos.store') }}" method="POST">
+                    @csrf
+
+                    @include('generos._form', ['genero' => null])
+                </form>
+
+            </div>
         </div>
-
-        <button type="submit" class="btn btn-primary">Salvar</button>
-        <a href="{{ route('generos.index') }}" class="btn btn-secondary">Cancelar</a>
-    </form>
-</div>
+    </div>
 @endsection
