@@ -446,16 +446,7 @@ Pull Request individual (veja a issue "Adicionar seu nome ao README").
 | Lucas Cavalcante de Oliveira | Luckpoet | 10270 |
 | Pyetro Tiago | | 10380 |
 | Paulo Henrique Borges Ferreira | Paulo-cmd1337 | 10248 |
- issue-76-deploy-producao
 | Yasmin Bras | 02hollis | 10272 |
-
-## Deploy em produção
-
-A aplicação Biblioteca está publicada no Render e pode ser acessada pelo endereço:
-
-https://biblioteca-2mtec-2026-b.onrender.com
-=======
-| Yasmin Bras | 02hollis | 10272
 
 
 ---
@@ -478,4 +469,3 @@ A aplicação está publicada no Render:
 **URL:** https://biblioteca-2mtec-2026-b.onrender.com
 
 O ambiente de produção deve ser validado após alterações importantes, especialmente nas migrations, configurações e regras de acesso.
-main
